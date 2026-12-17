@@ -1072,7 +1072,7 @@ section {
 
 .services-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));
   gap: 1.75rem;
 }
 
@@ -1209,7 +1209,7 @@ section {
    ========================================================================== */
 .samples-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));
   gap: 2rem;
 }
 
@@ -2411,10 +2411,20 @@ section {
 /* ==========================================================================
    Responsive Breakpoints
    ========================================================================== */
+@media (max-width: 1180px) {
+  .nav-menu {
+    gap: 1.15rem;
+  }
+
+  .nav-link {
+    font-size: 0.875rem;
+  }
+}
+
 @media (max-width: 1024px) {
   .hero-grid {
     grid-template-columns: 1fr;
-    gap: 3rem;
+    gap: 2.5rem;
   }
 
   .hero-visual {
@@ -2422,7 +2432,8 @@ section {
   }
 
   .profile-card-wrapper {
-    max-width: 380px;
+    max-width: 400px;
+    margin: 0 auto;
   }
 
   .about-grid {
@@ -2436,6 +2447,10 @@ section {
 
   .research-banner-img {
     min-height: 220px;
+  }
+
+  .research-banner-info {
+    padding: 2rem;
   }
 
   .research-projects-grid {
@@ -2460,7 +2475,7 @@ section {
   }
 }
 
-@media (max-width: 768px) {
+@media (max-width: 960px) {
   .nav-menu {
     position: fixed;
     top: var(--header-height);
@@ -2468,14 +2483,15 @@ section {
     right: 0;
     background: var(--bg-card);
     border-bottom: 1px solid var(--border-subtle);
-    padding: 1.5rem;
+    padding: 1.25rem 1.5rem;
     flex-direction: column;
     align-items: flex-start;
-    gap: 1.25rem;
+    gap: 1rem;
     backdrop-filter: blur(20px);
     -webkit-backdrop-filter: blur(20px);
     display: none;
     box-shadow: var(--shadow-lg);
+    z-index: 998;
   }
 
   .nav-menu.mobile-open {
@@ -2485,14 +2501,35 @@ section {
   .mobile-menu-btn {
     display: flex;
   }
+}
+
+@media (max-width: 768px) {
+  .container {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+
+  section {
+    padding: 3.75rem 0;
+  }
+
+  .hero {
+    padding-top: calc(var(--header-height) + 2rem);
+    padding-bottom: 3rem;
+  }
+
+  .hero-title {
+    font-size: clamp(1.95rem, 6vw, 2.75rem);
+  }
 
   .hero-stats {
     grid-template-columns: repeat(2, 1fr);
-    gap: 1.5rem;
+    gap: 1.25rem;
   }
 
   .services-grid, .samples-grid {
     grid-template-columns: 1fr;
+    gap: 1.25rem;
   }
 
   .methodology-grid {
@@ -2505,16 +2542,125 @@ section {
 
   .footer-top-grid {
     grid-template-columns: 1fr;
+    gap: 1.75rem;
+  }
+
+  .footer-bottom {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.75rem;
   }
 
   .floating-badge.badge-top-left {
-    left: -8px;
-    top: 10px;
+    left: 8px;
+    top: 8px;
   }
 
   .floating-badge.badge-bottom-right {
-    right: -8px;
-    bottom: 10px;
+    right: 8px;
+    bottom: 8px;
+  }
+
+  .timeline-tree::before {
+    left: 16px;
+  }
+
+  .timeline-node {
+    padding-left: 46px;
+    margin-bottom: 2rem;
+  }
+
+  .timeline-icon-anchor {
+    left: 0;
+    width: 32px;
+    height: 32px;
+  }
+
+  .timeline-card {
+    padding: 1.35rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .about-pillars,
+  .school-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .service-card,
+  .research-card,
+  .research-banner-info {
+    padding: 1.5rem;
+  }
+
+  .modal-overlay {
+    padding: 0.75rem;
+  }
+
+  .modal-container {
+    max-height: 92vh;
+    border-radius: var(--radius-md);
+  }
+
+  .modal-header {
+    padding: 1.15rem 1.25rem;
+  }
+
+  .modal-title {
+    font-size: 1.1rem;
+  }
+
+  .modal-body {
+    padding: 1.25rem;
+  }
+}
+
+@media (max-width: 480px) {
+  section {
+    padding: 3rem 0;
+  }
+
+  .brand-name {
+    font-size: 1rem;
+  }
+
+  .brand-sub {
+    font-size: 0.65rem;
+  }
+
+  .nav-actions .btn {
+    padding: 0.45rem 0.75rem;
+    font-size: 0.8rem;
+  }
+
+  .hero-ctas {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .hero-ctas .btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .profile-card-wrapper {
+    max-width: 100%;
+  }
+
+  .filter-tabs {
+    gap: 0.4rem;
+  }
+
+  .filter-tab {
+    padding: 0.45rem 0.85rem;
+    font-size: 0.8rem;
+  }
+
+  .scroll-top-btn {
+    bottom: 1.25rem;
+    right: 1.25rem;
+    width: 40px;
+    height: 40px;
   }
 }
 
